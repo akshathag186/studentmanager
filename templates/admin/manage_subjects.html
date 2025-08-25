@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    <h4>Add Subject</h4>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Subject Name</label>
+        <input class="form-control" name="subject_name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Course</label>
+        <select class="form-select" name="course_id" required>
+          {% for c in courses %}
+          <option value="{{ c.id }}">{{ c.course_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Assign Teacher</label>
+        <select class="form-select" name="teacher_id">
+          <option value="">-- none --</option>
+          {% for t in teachers %}
+          <option value="{{ t.id }}">{{ t.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-primary">Add</button>
+    </form>
+  </div>
+  <div class="col-md-7">
+    <h4>Subjects</h4>
+    <table class="table table-bordered">
+      <thead><tr><th>ID</th><th>Name</th><th>Course ID</th><th>Teacher ID</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for s in subjects %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{{ s.subject_name }}</td>
+          <td>{{ s.course_id }}</td>
+          <td>{{ s.teacher_id or '-' }}</td>
+          <td><a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_subject', subject_id=s.id) }}" onclick="return confirm('Delete subject?')">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

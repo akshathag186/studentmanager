@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<p class="text-muted">Your Subjects</p>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Subject</th><th>Course</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for s in subjects %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.subject_name }}</td>
+      <td>{{ s.course_name }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('take_attendance', subject_id=s.id) }}">Attendance</a>
+        <a class="btn btn-sm btn-secondary" href="{{ url_for('enter_marks', subject_id=s.id) }}">Marks</a>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="text-muted">No subjects assigned.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student Dashboard</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Profile</h5>
+    <p><strong>Name:</strong> {{ student.name }}<br>
+       <strong>Email:</strong> {{ student.email or '-' }}<br>
+       <strong>Course ID:</strong> {{ student.course_id or '-' }}</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Attendance</h5>
+        <table class="table table-sm">
+          <thead><tr><th>Subject</th><th>% Present</th></tr></thead>
+          <tbody>
+          {% for a in attendance %}
+            {% set pct = ( (a.presents or 0) / (a.total or 1) * 100) | round(1) %}
+            <tr><td>{{ a.subject_name }}</td><td>{{ pct }}%</td></tr>
+          {% else %}
+            <tr><td colspan="2" class="text-muted">No attendance yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Marks</h5>
+        <table class="table table-sm">
+          <thead><tr><th>Subject</th><th>Marks</th></tr></thead>
+          <tbody>
+          {% for m in marks %}
+            <tr><td>{{ m.subject_name }}</td><td>{{ m.marks if m.marks is not none else '-' }}</td></tr>
+          {% else %}
+            <tr><td colspan="2" class="text-muted">No marks entered.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
